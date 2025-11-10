@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Bloom Haven</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Specific Sign-up Form Styling */
+        .full-page-form-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: var(--light-gray);
+        }
+
+        .full-page-form-container form {
+            width: 100%;
+            max-width: 40rem;
+            padding: 3rem;
+            background: var(--white);
+            border-radius: 1rem;
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, .15);
+            text-align: center;
+        }
+        
+        .full-page-form-container form h3 {
+            font-size: 3rem;
+            color: var(--black);
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .full-page-form-container form .box {
+            width: 100%;
+            margin: .8rem 0;
+            background: var(--light-gray);
+            border-radius: .5rem;
+            padding: 1.5rem;
+            font-size: 1.6rem;
+            color: var(--black);
+        }
+
+        .full-page-form-container form p {
+            font-size: 1.4rem;
+            padding: 1rem 0;
+            color: var(--dark-gray);
+        }
+
+        .full-page-form-container form p a {
+            color: var(--green);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="full-page-form-container">
+        <form id="signup-form">
+            <h3>create account</h3>
+            <input type="text" placeholder="your name" class="box" required>
+            <input type="email" placeholder="enter your email" class="box" required>
+            <input type="password" placeholder="create password" class="box" required>
+            <input type="password" placeholder="confirm password" class="box" required>
+            
+            <input type="submit" value="sign up" class="btn">
+            <p>already have an account? <a href="index.html#login-btn">sign in</a></p>
+            <p><a href="index.html">← Back to Home</a></p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Sign Up successful! Please log in with your new credentials.');
+            window.location.href = 'index.html'; // Redirect to home/login
+        });
+    </script>
+</body>
+</html>

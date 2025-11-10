@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Haven - Online Flower Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">  
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header>
+        <a href="#" class="logo"><i class="fas fa-leaf"></i>Bloom Haven</a>
+        
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#review">Review</a>
+            <a href="#contact">Contact</a>
+            <a href="account.html" id="account-link" style="display: none;">Account</a>
+        </nav>
+        
+        <div class="icons">
+            <div class="fas fa-user" id="login-btn"></div>
+            <div class="fas fa-heart" id="wishlist-btn"></div> 
+            <div class="fas fa-shopping-cart" id="cart-btn"></div>
+            <div class="fas fa-bars" id="menu-btn"></div>
+        </div>
+        
+        <div class="login-form-container">
+            <i class="fas fa-times" id="close-login-btn"></i>
+            
+            <form action="" id="login-form">
+                <h3>sign in</h3>
+                <input type="email" placeholder="enter your email" class="box" id="login-email">
+                <input type="password" placeholder="enter your password" class="box" id="login-password">
+                <p><a href="forget-password.html">forget your password?</a></p>
+                <p>don't have an account? <a href="sign-up.html">create one</a></p>
+                <input type="submit" value="sign in" class="btn">
+            </form>
+        </div>
+        
+        <div class="cart-items-container">
+            <i class="fas fa-times" id="close-cart"></i>
+            
+            <h3 class="title">your cart items</h3>
+            
+            <div id="cart-items"></div>
+            
+            <div class="cart-total">Total: $<span id="cart-total">0.00</span></div>
+            
+            <a href="checkout.html" class="btn">checkout now</a> 
+            <button class="btn" id="clear-cart">Clear Cart</button>
+        </div>
+
+        <div class="wishlist-items-container">
+            <i class="fas fa-times" id="close-wishlist"></i>
+            
+            <h3 class="title">Your Favorite Items</h3>
+            
+            <div id="wishlist-items">
+                <p style="text-align: center; font-size: 1.6rem; color: #555; padding-top: 2rem;">Your wishlist is empty.</p>
+            </div>
+            
+            <a href="#products" class="btn" style="width: 100%; margin-top: 2rem;">Continue Shopping</a>
+        </div>
+    </header>
+    
+    <section class="home fade-in" id="home">
+        <div class="content">
+            <h3 class="typewriter-text"> </h3>
+            <p>Celebrate every moment with the perfect bouquet, delivered with care.</p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+    </section>
+    
+    <section class="about fade-in" id="about">
+        <h1 class="heading"> <span>about</span> us </h1>
+        <div class="row">
+              <div class="image">
+                <img src="https://plus.unsplash.com/premium_photo-1674986180218-0319850b4d70?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Florist arranging flowers in our shop with various bouquets in background">
+            </div>
+            <div class="content">
+                <h3>The bloom of joy starts here</h3>
+                <p>We are dedicated to providing the freshest and most beautiful floral arrangements for all occasions. Our florists craft each bouquet with passion and precision.</p>
+                <p>From timeless roses to exotic orchids, we guarantee quality and elegance in every petal. Experience the Bloom Haven difference today.</p>
+                <a href="#" class="btn">Learn More</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="products fade-in" id="products">
+        <h1 class="heading"> our <span>products</span> </h1>
+        
+        <div class="box-container" id="product-container">
+            
+            <div class="box slide-in" data-name="Rose Bouquet" data-price="24.99" data-image="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart add-to-cart"></a>
+                    <a href="#" class="fas fa-heart add-to-wishlist"></a>
+                    <a href="#" class="fas fa-eye view-details"></a>
+                </div>
+                <div class="image">
+                    <img src="images/istockphoto-515770267-612x612.jpg" alt="Red roses bouquet with baby's breath">
+                </div>
+                <div class="content">
+                    <h3>Rose Bouquet</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="price">$24.99 <span>$29.99</span></div>
+                </div>
+            </div>
+            
+            <div class="box slide-in" data-name="Tulip Bouquet" data-price="19.99" data-image="https://images.unsplash.com/photo-1490750967868-88aa4486c946?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart add-to-cart"></a>
+                    <a href="#" class="fas fa-heart add-to-wishlist"></a>
+                    <a href="#" class="fas fa-eye view-details"></a>
+                </div>
+                <div class="image">
+                    <img src="images/WhatsApp Image 2025-11-10 at 8.05.40 PM.jpeg" alt="Mixed tulip arrangement">
+                </div>
+                <div class="content">
+                    <h3>Tulip Bouquet</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="price">$19.99 <span>$24.99</span></div>
+                </div>
+            </div>
+            
+            <div class="box slide-in" data-name="Sunflower Bouquet" data-price="22.99" data-image="https://images.unsplash.com/photo-1547781327-0b1e4c3e800d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart add-to-cart"></a>
+                    <a href="#" class="fas fa-heart add-to-wishlist"></a>
+                    <a href="#" class="fas fa-eye view-details"></a>
+                </div>
+                <div class="image">
+                    <img src="images/WhatsApp Image 2025-11-10 at 8.05.47 PM (1).jpeg" alt="Sunflower arrangement">
+                </div>
+                <div class="content">
+                    <h3>Sunflower Bouquet</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="price">$22.99 <span>$27.99</span></div>
+                </div>
+            </div>
+
+            <div class="box slide-in" data-name="Peony Arrangement" data-price="29.99" data-image="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart add-to-cart"></a>
+                    <a href="#" class="fas fa-heart add-to-wishlist"></a>
+                    <a href="#" class="fas fa-eye view-details"></a>
+                </div>
+                <div class="image">
+                    <img src="images/WhatsApp Image 2025-11-10 at 8.05.47 PM.jpeg" alt="Peony arrangement">
+                </div>
+                <div class="content">
+                    <h3>Peony Arrangement</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="price">$29.99 <span>$34.99</span></div>
+                </div>
+            </div>
+            
+            <div class="box slide-in" data-name="Gerbera Bouquet" data-price="18.99" data-image="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart add-to-cart"></a>
+                    <a href="#" class="fas fa-heart add-to-wishlist"></a>
+                    <a href="#" class="fas fa-eye view-details"></a>
+                </div>
+                <div class="image">
+                    <img src="images/WhatsApp Image 2025-11-10 at 8.05.48 PM (1).jpeg" alt="Colorful Gerbera daisy mix">
+                </div>
+                <div class="content">
+                    <h3>Gerbera Bouquet</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="price">$18.99 <span>$22.99</span></div>
+                </div>
+            </div>
+
+            <div class="box slide-in" data-name="Orchid Planter" data-price="34.99" data-image="https://images.unsplash.com/photo-1557008076-7881c1ed9152?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart add-to-cart"></a>
+                    <a href="#" class="fas fa-heart add-to-wishlist"></a>
+                    <a href="#" class="fas fa-eye view-details"></a>
+                </div>
+                <div class="image">
+                    <img src="images/WhatsApp Image 2025-11-10 at 8.05.48 PM (2).jpeg" alt="White orchid in a pot">
+                </div>
+                <div class="content">
+                    <h3>Orchid Planter</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="price">$34.99 <span>$39.99</span></div>
+                </div>
+            </div>
+
+            <div class="box slide-in" data-name="Lily Bouquet" data-price="27.99" data-image="https://images.unsplash.com/photo-1519782806283-f363c43105f9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart add-to-cart"></a>
+                    <a href="#" class="fas fa-heart add-to-wishlist"></a>
+                    <a href="#" class="fas fa-eye view-details"></a>
+                </div>
+                <div class="image">
+                    <img src="images/WhatsApp Image 2025-11-10 at 8.05.48 PM (3).jpeg" alt="White and pink lily bouquet">
+                </div>
+                <div class="content">
+                    <h3>Lily Bouquet</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    </div>
+                    <div class="price">$27.99 <span>$31.99</span></div>
+                </div>
+            </div>
+
+            <div class="box slide-in" data-name="Daffodil Mix" data-price="15.99" data-image="https://images.unsplash.com/photo-1549488344-934d40023a10?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart add-to-cart"></a>
+                    <a href="#" class="fas fa-heart add-to-wishlist"></a>
+                    <a href="#" class="fas fa-eye view-details"></a>
+                </div>
+                <div class="image">
+                    <img src="images/WhatsApp Image 2025-11-10 at 8.05.48 PM (4).jpeg" alt="Daffodil mix in yellow and orange">
+                </div>
+                <div class="content">
+                    <h3>Daffodil Mix</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="price">$15.99 <span>$18.99</span></div>
+                </div>
+            </div>
+
+            <div class="box slide-in" data-name="Hydrangea Pot" data-price="31.99" data-image="https://images.unsplash.com/photo-1531776916890-55e10411a03e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart add-to-cart"></a>
+                    <a href="#" class="fas fa-heart add-to-wishlist"></a>
+                    <a href="#" class="fas fa-eye view-details"></a>
+                </div>
+                <div class="image">
+                    <img src="images/WhatsApp Image 2025-11-10 at 8.05.48 PM.jpeg" alt="Pink and purple hydrangea pot">
+                </div>
+                <div class="content">
+                    <h3>Hydrangea Pot</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="price">$31.99 <span>$35.99</span></div>
+                </div>
+            </div>
+
+            <div class="box slide-in" data-name="Mixed Spring Basket" data-price="28.99" data-image="https://images.unsplash.com/photo-1544838634-b258679f041b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart add-to-cart"></a>
+                    <a href="#" class="fas fa-heart add-to-wishlist"></a>
+                    <a href="#" class="fas fa-eye view-details"></a>
+                </div>
+                <div class="image">
+                    <img src="https://www.bloombox.ca/uploads/9/7/5/5/97554376/s538404693530876034_p17_i3_w3536.jpeg?width=2560" alt="Basket of mixed spring flowers">
+                </div>
+                <div class="content">
+                    <h3>Mixed Spring Basket</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    </div>
+                    <div class="price">$28.99 <span>$32.99</span></div>
+                </div>
+            </div>
+
+            <div class="box slide-in" data-name="Calla Lily Vase" data-price="39.99" data-image="https://images.unsplash.com/photo-1588698943485-ab51206d2890?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart add-to-cart"></a>
+                    <a href="#" class="fas fa-heart add-to-wishlist"></a>
+                    <a href="#" class="fas fa-eye view-details"></a>
+                </div>
+                <div class="image">
+                    <img src="https://i.pinimg.com/736x/53/52/2e/53522ec3e4d2c496b9daf3dd0e67e927.jpg" alt="Elegant Calla Lily vase">
+                </div>
+                <div class="content">
+                    <h3>Calla Lily Vase</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="price">$39.99 <span>$44.99</span></div>
+                </div>
+            </div>
+
+            <div class="box slide-in" data-name="Succulent Garden" data-price="17.99" data-image="https://images.unsplash.com/photo-1507290432598-a0063467c9c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart add-to-cart"></a>
+                    <a href="#" class="fas fa-heart add-to-wishlist"></a>
+                    <a href="#" class="fas fa-eye view-details"></a>
+                </div>
+                <div class="image">
+                    <img src="https://i.pinimg.com/originals/78/f3/f8/78f3f8d6c0f0fa4c372b65b8c8368148.jpg" alt="Small succulent garden arrangement">
+                </div>
+                <div class="content">
+                    <h3>Succulent Garden</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="price">$17.99 <span>$20.99</span></div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+<section class="review fade-in" id="review">
+        <h1 class="heading"> customer's <span>review</span> </h1>
+        <div class="box-container" id="review-container">
+            </div>
+
+        <button class="btn" id="add-review-btn">Add Review</button>
+
+        <div class="login-form-container" id="add-review-form" style="display: none;">
+            <form>
+                <i class="fas fa-times" onclick="document.getElementById('add-review-form').style.display='none'"></i>
+                <h3>Write Your Review</h3>
+                <input type="text" placeholder="Your Name" class="box" id="review-name" required>
+                <input type="file" class="box" id="review-image-upload" accept="image/*" style="text-transform: none;">
+                <textarea placeholder="Your Feedback" class="box" id="review-text" required></textarea>
+                
+                <label style="font-size: 1.6rem; color: var(--dark-gray); display: block; margin-bottom: 1rem; text-align: right;">Rating:</label>
+                <div class="stars" id="review-stars-input" style="font-size: 2.5rem; color: gold; margin: 1rem 0; text-align: center;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                
+                <input type="button" value="Submit Review" class="btn" id="submit-review">
+            </form>
+        </div>
+    </section>
+    <section class="contact fade-in" id="contact">
+        <h1 class="heading"> <span>contact</span> us </h1>
+        <div class="row">
+            <form action="">
+                <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2151302122464!2d-73.98784492434634!3d40.75086097138847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ1JzAzLjEiTiA3M8KwNTknMTMuMyJX!5e0!3m2!1sen!2sus!4v1622680068907!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                <input type="text" placeholder="name" class="box">
+                <input type="email" placeholder="email" class="box">
+                <input type="number" placeholder="number" class="box">
+                <textarea name="" class="box" placeholder="message" id="" cols="30" rows="10"></textarea>
+                <input type="submit" value="send message" class="btn">
+            </form>
+        </div>
+    </section>
+    
+    <section class="footer">
+        <div class="box-container">
+            <div class="box">
+                <h3>quick links</h3>
+                <a href="#home">home</a>
+                <a href="#about">about</a>
+                <a href="#products">products</a>
+                <a href="#review">review</a>
+                <a href="#contact">contact</a>
+            </div>
+            <div class="box">
+                <h3>extra links</h3>
+                <a href="sign-up.html">my account</a>
+                <a href="#">my order</a>
+                <a href="#">my wishlist</a>
+                <a href="#">my cart</a>
+            </div>
+            <div class="box">
+                <h3>locations</h3>
+                <a href="#">Egypt</a>
+                <a href="#">USA</a>
+                <a href="#">Japan</a>
+                <a href="#">France</a>
+            </div>
+            <div class="box">
+                <h3>contact info</h3>
+                <a href="#">+123-456-7890</a>
+                <a href="#">info@bloomhaven.com</a>
+                <a href="#">Cairo, Egypt - 400104</a>
+                <img src="https://images.unsplash.com/photo-1577777174154-8e10411a03e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="">
+            </div>
+        </div>
+        
+        <div class="credit"> created by <span> ENG/Bassant </span> | all rights reserved </div>
+    </section>
+    
+    <script src="script.js"></script>
+</body>
+</html>

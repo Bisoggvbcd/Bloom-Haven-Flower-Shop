@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout & Payment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Checkout Specific Styles */
+        :root {
+            --green: #4CAF50;
+            --pink: #E91E63;
+            --white: #fff; 
+            --light-gray: #f9f9f9;
+            --black: #222;
+            --box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .1);
+            --border: .2rem solid rgba(0, 0, 0, .1);
+        }
+
+        .checkout-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10rem 2rem;
+            background: var(--light-gray);
+        }
+
+        .checkout-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 65rem;
+            padding: 4rem;
+            border-radius: 1rem;
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, .15);
+            text-align: center;
+        }
+        
+        .checkout-card h3 {
+            font-size: 3.5rem;
+            color: var(--black);
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .method-box {
+            padding: 2rem;
+            border: 2px solid #ddd;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all .3s;
+        }
+
+        .method-box:hover, .method-box.selected {
+            border-color: var(--green);
+            background: rgba(76, 175, 80, 0.05);
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.2);
+        }
+
+        .method-box i {
+            font-size: 4rem;
+            color: var(--green);
+            margin-bottom: 1rem;
+        }
+
+        .method-box h4 {
+            font-size: 1.8rem;
+            color: var(--black);
+        }
+
+        /* E-wallet Grid */
+        #e-wallet-options {
+            text-align: left;
+        }
+
+        .e-wallets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .e-wallet-icon {
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: .5rem;
+            cursor: pointer;
+            transition: border-color .3s, background .3s;
+            text-align: center;
+        }
+        .e-wallet-icon:hover, .e-wallet-icon.selected {
+            border-color: var(--pink);
+            background: rgba(233, 30, 99, 0.05);
+        }
+
+        .e-wallet-icon img {
+            width: 100%;
+            max-height: 4rem;
+            object-fit: contain;
+            margin-bottom: .5rem;
+        }
+        .e-wallet-icon small {
+            font-size: 1.4rem;
+            display: block;
+        }
+
+        .total-summary {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border-top: var(--border);
+            border-bottom: var(--border);
+            font-weight: 600;
+        }
+
+        .total-summary span {
+            color: var(--pink);
+            font-weight: bold;
+            margin-left: 1rem;
+        }
+
+        @media (max-width: 450px) {
+            .e-wallets-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .checkout-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="checkout-container">
+        <div class="checkout-card">
+            <h3>Final Checkout</h3>
+            
+            <div class="total-summary">
+                Order Total: $<span id="checkout-total">0.00</span>
+            </div>
+
+            <div class="payment-methods">
+                
+                <div class="method-box" data-method="card">
+                    <i class="fas fa-credit-card"></i>
+                    <h4>Credit / Debit Card</h4>
+                    <p style="font-size: 1.4rem; color: #777;">Visa, Mastercard, etc.</p>
+                </div>
+                
+                <div class="method-box" data-method="e-wallet">
+                    <i class="fas fa-wallet"></i>
+                    <h4>E-Wallets</h4>
+                    <p style="font-size: 1.4rem; color: #777;">Vodafone, Etisalat, WE, Orange</p>
+                </div>
+            </div>
+
+            <div id="e-wallet-options" style="display: none; margin-top: 2rem; padding: 1.5rem; border: 1px dashed #ccc; border-radius: .5rem;">
+                <h4 style="font-size: 1.8rem; color: var(--green); margin-bottom: 1.5rem; text-align: center;">Select E-Wallet Provider:</h4>
+                <div class="e-wallets-grid">
+                    <div class="e-wallet-icon" data-wallet="Vodafone Cash">
+                        <img src="https://wizardofodds.com/wizfiles/img/4047/vodafone_cash.jpg" alt="Vodafone Cash">
+                        <small>Vodafone Cash</small>
+                    </div>
+                    <div class="e-wallet-icon" data-wallet="Etisalat Cash">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.Q3sJ7mqMvHEjjvrftEqDGwHaD4?cb=ucfimgc2&w=1200&h=630&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Etisalat Cash">
+                        <small>Etisalat Cash</small>
+                    </div>
+                    <div class="e-wallet-icon" data-wallet="WE Pay">
+                        <img src="https://th.bing.com/th/id/OIP.XcGMjC2ylyz1v5l6rPLscQHaD4?w=330&h=180&c=7&r=0&o=7&cb=ucfimgc2&pid=1.7&rm=3" alt="WePay">
+                        <small>WE Pay</small>
+                    </div>
+                    <div class="e-wallet-icon" data-wallet="Orange Money">
+                        <img src="data:image/webp;base64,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" alt="Orange Money">
+                        <small>Orange Money</small>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" id="confirm-payment-btn" style="width: 100%; margin-top: 3rem; font-size: 2rem;" disabled>
+                Please Select Payment Method
+            </button>
+
+            <p style="margin-top: 2rem; font-size: 1.6rem;"><a href="index.html#products" style="color: var(--pink);">← Return to Shopping</a></p>
+        </div>
+    </div>
+    
+    <script>
+        // Javascript to handle method selection and cart total display
+        const checkoutTotal = document.getElementById('checkout-total');
+        const paymentMethods = document.querySelectorAll('.method-box');
+        const confirmBtn = document.getElementById('confirm-payment-btn');
+        const eWalletOptions = document.getElementById('e-wallet-options');
+        const eWalletIcons = document.querySelectorAll('.e-wallet-icon');
+
+        let selectedMethod = null;
+        let selectedWallet = null;
+
+        // 1. Load Total from Local Storage
+        function loadCartTotal() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let total = 0;
+            cart.forEach(item => {
+                const price = parseFloat(item.price);
+                const quantity = parseInt(item.quantity);
+                if (!isNaN(price) && !isNaN(quantity)) {
+                    total += price * quantity;
+                }
+            });
+            checkoutTotal.textContent = total.toFixed(2);
+            if (total <= 0) {
+                confirmBtn.disabled = true;
+                confirmBtn.textContent = 'Cart is Empty - Go Back';
+            }
+        }
+
+        // 2. Handle Payment Method Selection
+        paymentMethods.forEach(box => {
+            box.addEventListener('click', () => {
+                if (parseFloat(checkoutTotal.textContent) <= 0) return;
+
+                // Clear previous selection
+                paymentMethods.forEach(b => b.classList.remove('selected'));
+                eWalletIcons.forEach(i => i.classList.remove('selected'));
+                
+                // Select new method
+                box.classList.add('selected');
+                selectedMethod = box.getAttribute('data-method');
+                selectedWallet = null; // Reset e-wallet selection
+
+                // Show/Hide E-Wallet Options
+                if (selectedMethod === 'e-wallet') {
+                    eWalletOptions.style.display = 'block';
+                    confirmBtn.disabled = true; // Disable until wallet is selected
+                    confirmBtn.textContent = 'Select E-Wallet Provider';
+                } else {
+                    eWalletOptions.style.display = 'none';
+                    confirmBtn.disabled = false;
+                    confirmBtn.textContent = 'Confirm Card Payment';
+                }
+            });
+        });
+
+        // 3. Handle E-Wallet Selection
+        eWalletIcons.forEach(icon => {
+            icon.addEventListener('click', () => {
+                eWalletIcons.forEach(i => i.classList.remove('selected'));
+                icon.classList.add('selected');
+                selectedWallet = icon.getAttribute('data-wallet');
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = `Confirm ${selectedWallet} Payment`;
+            });
+        });
+
+        // 4. Handle Confirmation Button
+        confirmBtn.addEventListener('click', () => {
+            if (parseFloat(checkoutTotal.textContent) <= 0) {
+                 alert('Your cart is empty. Please add items before checking out.');
+                 return;
+            }
+            if (selectedMethod === 'card') {
+                alert('Success! Your order has been placed. Redirecting to Visa/Mastercard payment gateway...');
+            } else if (selectedMethod === 'e-wallet' && selectedWallet) {
+                alert(`Success! Your order has been placed. Proceeding to ${selectedWallet} payment for confirmation.`);
+            } else {
+                alert('Please select a payment method!');
+                return;
+            }
+            
+            // Clear the cart on successful order placement
+            localStorage.removeItem('cart');
+            
+            // Redirect after a brief pause
+            setTimeout(() => {
+                 window.location.href = 'index.html'; 
+            }, 3000); // 3 seconds delay
+        });
+
+
+        // Initial load
+        document.addEventListener('DOMContentLoaded', loadCartTotal);
+    </script>
+</body>
+</html>
